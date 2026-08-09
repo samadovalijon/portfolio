@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alijon Samadov | Portfolio & Mentorlik</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-dark: #07090e;
+            --bg-card: #0f172a;
+            --bg-card-hover: #1e293b;
+            --accent-blue: #38bdf8;
+            --accent-glow: rgba(56, 189, 248, 0.25);
+            --primary-blue: #0284c7;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: rgba(51, 65, 85, 0.7);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-blue);
+        }
+
+        /* HEADER / NAVBAR */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(7, 9, 14, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--text-main);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--accent-blue);
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--accent-blue);
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, #0284c7, #0369a1);
+            color: white !important;
+            padding: 9px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            box-shadow: 0 4px 14px var(--accent-glow);
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(2, 132, 199, 0.4);
+        }
+
+        /* SECTIONS COMMON */
+        section {
+            padding: 100px 8% 60px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 12px;
+        }
+
+        .section-title h2 span {
+            color: var(--accent-blue);
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            font-size: 16px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            align-items: center;
+            gap: 50px;
+            min-height: 90vh;
+            padding-top: 130px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            color: var(--accent-blue);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .hero-text h1 {
+            font-size: 52px;
+            line-height: 1.15;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .hero-text h1 span {
+            background: linear-gradient(135deg, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-text p {
+            font-size: 18px;
+            color: var(--text-muted);
+            margin-bottom: 35px;
+            max-width: 580px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 28px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-blue), #0369a1);
+            color: white;
+            box-shadow: 0 8px 25px var(--accent-glow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(2, 132, 199, 0.5);
+        }
+
+        .btn-outline {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent-blue);
+            color: var(--accent-blue);
+            transform: translateY(-3px);
+        }
+
+        /* HERO IMAGE CONTAINER */
+        .hero-image-wrapper {
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero-image-card {
+            position: relative;
+            width: 100%;
+            max-width: 380px;
+            border-radius: 24px;
+            overflow: hidden;
+            border: 2px solid rgba(56, 189, 248, 0.3);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 40px var(--accent-glow);
+            background: var(--bg-card);
+        }
+
+        .hero-image-card img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+            filter: contrast(1.05);
+        }
+
+        .hero-experience-tag {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            padding: 12px 18px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .hero-experience-tag i {
+            color: var(--accent-blue);
+            font-size: 24px;
+        }
+
+        .hero-experience-tag div h4 {
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .hero-experience-tag div p {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        /* SKILLS / SERVICES CARDS */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .service-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 30px;
+            border-radius: 18px;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent-blue);
+            box-shadow: 0 10px 30px var(--accent-glow);
+        }
+
+        .service-icon {
+            width: 55px;
+            height: 55px;
+            background: rgba(56, 189, 248, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--accent-blue);
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        /* CERTIFICATE SECTION */
+        .cert-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 40px;
+        }
+
+        .cert-img-box {
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .cert-img-box:hover {
+            transform: scale(1.02);
+        }
+
+        .cert-img-box img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .cert-info h3 {
+            font-size: 28px;
+            margin-bottom: 15px;
+            color: var(--text-main);
+        }
+
+        .cert-badge {
+            display: inline-block;
+            background: rgba(34, 197, 94, 0.15);
+            color: #4ade80;
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .cert-info p {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-size: 15px;
+        }
+
+        .cert-list {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+
+        .cert-list li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-main);
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .cert-list li i {
+            color: var(--accent-blue);
+        }
+
+        /* MENTORSHIP / COURSES SECTION */
+        .course-banner {
+            background: linear-gradient(135deg, #0b1329, #131d38);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            border-radius: 24px;
+            padding: 45px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .course-poster-wrap {
+            border-radius: 18px;
+            overflow: hidden;
+            border: 2px solid var(--border-color);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+        }
+
+        .course-poster-wrap img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .course-details h3 {
+            font-size: 32px;
+            color: #facc15;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .course-details .subtitle-tag {
+            display: inline-block;
+            background: #0284c7;
+            color: white;
+            font-weight: 700;
+            padding: 4px 14px;
+            border-radius: 6px;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .course-modules {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .module-item {
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            border-radius: 12px;
+        }
+
+        .module-item h4 {
+            color: var(--accent-blue);
+            font-size: 15px;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .module-item p {
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        .course-price-box {
+            background: rgba(2, 132, 199, 0.15);
+            border: 1px solid var(--accent-blue);
+            padding: 15px 20px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .price-text p {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .price-text h4 {
+            font-size: 22px;
+            color: #38bdf8;
+            font-weight: 800;
+        }
+
+        /* CONTACT SECTION */
+        .contact-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 50px;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .contact-grid {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .contact-item {
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid var(--border-color);
+            padding: 20px 30px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+            color: var(--text-main);
+            transition: all 0.3s;
+        }
+
+        .contact-item:hover {
+            border-color: var(--accent-blue);
+            background: rgba(56, 189, 248, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .contact-item i {
+            font-size: 24px;
+            color: var(--accent-blue);
+        }
+
+        .contact-item div {
+            text-align: left;
+        }
+
+        .contact-item div p {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .contact-item div h4 {
+            font-size: 16px;
+        }
+
+        /* FOOTER */
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding: 30px 8%;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 14px;
+            background: #04060a;
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 992px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 40px;
+            }
+            .hero-text p {
+                margin: 0 auto 30px;
+            }
+            .hero-btns {
+                justify-content: center;
+            }
+            .cert-container, .course-banner {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 5%;
+            }
+            nav {
+                display: none;
+            }
+            .hero-text h1 {
+                font-size: 38px;
+            }
+            .course-modules {
+                grid-template-columns: 1fr;
+            }
+            .section-title h2 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <a href="#" class="logo">Samadov<span>Alijon</span></a>
+        <nav>
+            <a href="#about">Men haqimda</a>
+            <a href="#services">Xizmatlar</a>
+            <a href="#certificate">Sertifikat</a>
+            <a href="#mentorlik">Kurslar & Mentorlik</a>
+            <a href="#contact" class="nav-btn"><i class="fa-brands fa-telegram"></i> Bog'lanish</a>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="about">
+        <div class="hero-text">
+            <div class="hero-badge">
+                <i class="fa-solid fa-code"></i> Rasmiy Portfolio
+            </div>
+            <h1>Salom, men <span>Alijon Samadov</span>man</h1>
+            <p>IT dasturchi, Zamonaviy Veb-dizayner hamda Sun'iy Intellekt (AI) sohasi bo'yicha amaliy tajribaga ega mutaxassis va ustozman.</p>
+            
+            <div class="hero-btns">
+                <a href="https://t.me/Ihp_sheyx" target="_blank" class="btn btn-primary">
+                    <i class="fa-brands fa-telegram"></i> Telegramda Yozish
+                </a>
+                <a href="#mentorlik" class="btn btn-outline">
+                    <i class="fa-solid fa-graduation-cap"></i> Kurslarim Bilan Tanishish
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-image-wrapper">
+            <div class="hero-image-card">
+                <!-- Rasmni avto-topuvchi teg -->
+                <img src="rasm.jpg" alt="Alijon Samadov" onerror="this.onerror=null; this.src='rasm.jpeg'; if(!this.complete) this.src='rasm.png';">
+                <div class="hero-experience-tag">
+                    <i class="fa-solid fa-award"></i>
+                    <div>
+                        <h4>4 Yillik Tajriba</h4>
+                        <p>IT & Veb Texnologiyalar</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES / SKILLS -->
+    <section id="services">
+        <div class="section-title">
+            <h2>Mening <span>Yo'nalishlarim</span></h2>
+            <p>Yuqori sifat, zamonaviy yondashuv va natijadorlikka yo'naltirilgan xizmatlar</p>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fa-solid fa-laptop-code"></i>
+                </div>
+                <h3>Veb Dasturlash</h3>
+                <p>Tezkor, barcha qurilmalarga moslashuvchan (Responsive) hamda xavfsiz zamonaviy veb-saytlarni noldan yaratish.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </div>
+                <h3>Veb Dizayn (UI/UX)</h3>
+                <p>Foydalanuvchilar uchun qulay, ko'rinishi ko'rkam va chiroyli interfeys dizaynlarini tayyorlash.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fa-solid fa-brain"></i>
+                </div>
+                <h3>Sun'iy Intellekt (AI)</h3>
+                <p>Generativ AI, neyrotarmoqlar va prompt engineering vositalari orqali ishlarni avtomatlashtirish va tezlashtirish.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fa-solid fa-chalkboard-user"></i>
+                </div>
+                <h3>Mentorlik & Ta'lim</h3>
+                <p>Kompyuter savodxonligi, dasturlash va AI imkoniyatlarini yoshlarga 0 dan amaliyatda o'rgatish.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CERTIFICATE SECTION -->
+    <section id="certificate">
+        <div class="section-title">
+            <h2>Xalqaro <span>Sertifikat</span></h2>
+            <p>Bilim va ko'nikmalarimning rasmiy tasdig'i</p>
+        </div>
+
+        <div class="cert-container">
+            <div class="cert-img-box">
+                <!-- Sertifikatni avto-topuvchi teg -->
+                <img src="sertifikat.jpg" alt="Google Cloud Certificate" onerror="this.onerror=null; this.src='sertifikat.jpeg'; if(!this.complete) this.src='sertifikat.png';">
+            </div>
+
+            <div class="cert-info">
+                <span class="cert-badge"><i class="fa-solid fa-circle-check"></i> Rasmiy Tasdiqlangan</span>
+                <h3>Introduction to Generative AI</h3>
+                <p>Google Cloud va Coursera tomonidan taqdim etilgan xalqaro darajadagi Generativ Sun'iy Intellekt bo'yicha maxsus sertifikat.</p>
+                
+                <ul class="cert-list">
+                    <li><i class="fa-solid fa-check"></i> Google Cloud Training sertifikati</li>
+                    <li><i class="fa-solid fa-check"></i> Ega: Alijon Samadov</li>
+                    <li><i class="fa-solid fa-check"></i> Generativ AI model va imkoniyatlari</li>
+                </ul>
+
+                <a href="https://t.me/Ihp_sheyx" target="_blank" class="btn btn-outline" style="padding: 10px 20px; font-size: 14px;">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i> Telegram orqali bog'lanish
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- MENTORSHIP / COURSES SECTION -->
+    <section id="mentorlik">
+        <div class="section-title">
+            <h2>Ustozlik & <span>O'quv Kurslari</span></h2>
+            <p>Kompyuterni va zamonaviy IT vositalarini 0 dan tez va samarali o'rganing!</p>
+        </div>
+
+        <div class="course-banner">
+            <div class="course-poster-wrap">
+                <!-- Reklamani avto-topuvchi teg -->
+                <img src="reklama.jpg" alt="Kurs Reklamasi" onerror="this.onerror=null; this.src='reklama.jpeg'; if(!this.complete) this.src='reklama.png';">
+            </div>
+
+            <div class="course-details">
+                <span class="subtitle-tag">MAKTAB O'QUVCHILARI UCHUN MAXSUS KURS</span>
+                <h3>KOMPYUTERNI 0 DAN O'RGANING!</h3>
+                <p style="color: var(--text-muted); margin-bottom: 20px; font-size: 15px;">
+                    Atigi 20 kunda amaliyotga asoslangan, tushunarli va qiziqarli darslar orqali kompyuterni mukammal egallang!
+                </p>
+
+                <div class="course-modules">
+                    <div class="module-item">
+                        <h4><i class="fa-desktop"></i> 1. 0 dan Kompyuter</h4>
+                        <p>Windows nastroykalari va tizim imkoniyatlarini tushunish.</p>
+                    </div>
+
+                    <div class="module-item">
+                        <h4><i class="fa-cube"></i> 2. 3D Modellashtirish</h4>
+                        <p>3D shakllar va vizual obyektlar yaratish va modeling.</p>
+                    </div>
+
+                    <div class="module-item">
+                        <h4><i class="fa-file-excel"></i> 3. Word, Excel, PPT</h4>
+                        <p>Maktabda o'rgatilmaydigan maxfiy fishkalar va tezkor usullar.</p>
+                    </div>
+
+                    <div class="module-item">
+                        <h4><i class="fa-robot"></i> 4. Sun'iy Intellekt</h4>
+                        <p>AI bilan ishlash va kundalik vazifalarda foydalanish.</p>
+                    </div>
+                </div>
+
+                <div class="course-price-box">
+                    <div class="price-text">
+                        <p>DARS NARXI (HAR BIR DARS UCHUN):</p>
+                        <h4>20 000 SO'M</h4>
+                    </div>
+                    <div>
+                        <a href="https://t.me/Ihp_sheyx" target="_blank" class="btn btn-primary" style="padding: 10px 20px; font-size: 14px;">
+                            Joy Band Qilish
+                        </a>
+                    </div>
+                </div>
+
+                <p style="font-size: 12px; color: #a7f3d0; font-style: italic;">
+                    <i class="fa-solid fa-gift"></i> Moddiy sharoiti og'irroq o'quvchilar uchun alohida chegirma va sharoitlar mavjud.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact">
+        <div class="contact-box">
+            <h2>Menga <span>Bog'laning</span></h2>
+            <p style="color: var(--text-muted); margin-top: 8px;">Loyihalar, veb-sayt buyurtmalari yoki kurslarga yozilish uchun bevosita aloqaga chiqing:</p>
+
+            <div class="contact-grid">
+                <a href="https://t.me/Ihp_sheyx" target="_blank" class="contact-item">
+                    <i class="fa-brands fa-telegram"></i>
+                    <div>
+                        <p>Telegram profil:</p>
+                        <h4>@Ihp_sheyx</h4>
+                    </div>
+                </a>
+
+                <a href="tel:+998918418003" class="contact-item">
+                    <i class="fa-solid fa-phone"></i>
+                    <div>
+                        <p>Telefon raqam:</p>
+                        <h4>+998 91 841 80 03</h4>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Alijon Samadov (SamadovAlijon). Barcha huquqlar himoyalangan.</p>
+    </footer>
+
+</body>
+</html>
